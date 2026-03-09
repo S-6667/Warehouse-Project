@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Warehouse Stock Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style-dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <div id="toast" class="toast"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h1 class="title">📦 Warehouse Stock Management</h1>
+            <button onclick="logout()" class="btn primary" style="width:auto;padding:8px 16px;">
+                Logout
+            </button>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h2>Add Product</h2>
+                <input id="productName" placeholder="Product Name">
+                <input id="productPrice" placeholder="Price" type="number">
+                <button onclick="addProduct()" class="btn primary">Add Product</button>
+            </div>
+
+            <div class="card">
+                <h2>Add Stock</h2>
+                <select id="productSelect"></select>
+                <input id="stockQuantity" placeholder="Quantity" type="number">
+                <input id="stockLocation" placeholder="Location">
+                <button onclick="addStock()" class="btn success">Add Stock</button>
+            </div>
+        </div>
+
+        <div class="card full">
+            <h2>Stock Inventory</h2>
+            <input type="text" id="searchInput" placeholder="Search product or location..." onkeyup="searchStock()">
+            <div id="itemsContainer" class="items-grid"></div>
+        </div>
+    </div>
+
+    <script src="script-dashboard.js"></script>
+    <script>
+    // Dark/Light mode toggle logic
+    const modeToggle = document.getElementById('modeToggle');
+    const modeIcon = document.getElementById('modeIcon');
+    const modeText = document.getElementById('modeText');
+    function setMode(mode) {
+        document.body.setAttribute('data-theme', mode);
+        if (mode === 'dark') {
+            modeIcon.textContent = '☀️';
+            modeText.textContent = 'Light Mode';
+        } else {
+            modeIcon.textContent = '🌙';
+            modeText.textContent = 'Dark Mode';
+        }
+        localStorage.setItem('theme', mode);
+    }
+    modeToggle.onclick = function() {
+        const current = document.body.getAttribute('data-theme') || 'light';
+        setMode(current === 'light' ? 'dark' : 'light');
+    };
+    // On load, set theme from localStorage
+    setMode(localStorage.getItem('theme') || 'light');
+    </script>
+</body>
+</html>
